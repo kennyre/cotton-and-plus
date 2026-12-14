@@ -1,0 +1,19 @@
+:root {
+  /* Paleta Taller · Cotton and Plus. Cambiar aquí = cambia toda la tienda. */
+  --cp-brand: #6B2FA0;        /* Marca: títulos destacados, enlaces, franjas */
+  --cp-brand-dark: #4B1F7A;   /* Barra superior, sección Plus+, pie de página */
+  --cp-action: #F26B1D;       /* Acción: solo botones de compra, carrito y «+» */
+  --cp-on-action: #2A1740;    /* Texto sobre naranja (el blanco no tiene contraste) */
+  --cp-support: #F1E8FB;      /* Fondos de tarjetas y secciones */
+  --cp-support-2: #E3D2F6;
+  --cp-bg: #FFFAF5;           /* Fondo general: el algodón */
+  --cp-ink: #2A1740;          /* Texto principal */
+  --cp-muted: #5D5068;        /* Texto secundario */
+  --cp-line: #E6DAF2;         /* Bordes */
+  --cp-success: #1E6B3A; --cp-success-bg: #E3F4E8;
+  --cp-warning: #9A3D08; --cp-warning-bg: #FFEBDC;
+  --cp-error: #9B1C1C;   --cp-error-bg: #FDE3E3;
+  --cp-font-display: 'Poppins', system-ui, sans-serif;  /* 600-800 */
+  --cp-font-body: 'Roboto', system-ui, sans-serif;      /* 400-700 */
+  --cp-radius-sm: 12px; --cp-radius-md: 18px; --cp-radius-lg: 24px; --cp-radius-xl: 28px; --cp-radius-pill: 999px;
+}

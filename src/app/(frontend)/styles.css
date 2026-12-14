@@ -1,0 +1,153 @@
+/*
+ * Estilos base de la tienda. Ningún color va escrito aquí: todo sale de
+ * brand/tokens.css (variables --cp-*), que se importa antes en el layout.
+ */
+
+/* next/font aloja Poppins y Roboto con nombres internos; los conectamos a los tokens. */
+:root {
+  --cp-font-display: var(--font-poppins), system-ui, sans-serif;
+  --cp-font-body: var(--font-roboto), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--cp-bg);
+  color: var(--cp-ink);
+  font-family: var(--cp-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--cp-font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cp-ink);
+}
+
+a {
+  color: var(--cp-brand);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--cp-ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cp-brand);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+svg {
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Página temporal de la plantilla (se reemplaza al construir el inicio) ---- */
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  max-width: 1024px;
+  margin: 0 auto;
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    color: var(--cp-brand);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: var(--cp-radius-pill);
+      font-family: var(--cp-font-display);
+      font-weight: 600;
+    }
+
+    .admin {
+      background: var(--cp-action);
+      color: var(--cp-on-action);
+    }
+
+    .docs {
+      background: var(--cp-support);
+      color: var(--cp-brand);
+    }
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: var(--cp-muted);
+
+    p {
+      margin: 0;
+    }
+
+    .codeLink {
+      padding: 0 0.5rem;
+      background: var(--cp-support);
+      border-radius: var(--cp-radius-sm);
+    }
+  }
+}

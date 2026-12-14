@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tienda interactiva · Cotton and Plus</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+@keyframes cpFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes cpIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.cp-plus{animation:cpFloat 6s ease-in-out infinite}
+.cp-in{animation:cpIn .35s cubic-bezier(.2,.7,.2,1) both}
+.cp-card{transition:transform .25s,box-shadow .25s}.cp-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width:100%;min-height:1650px;position:relative;background:{{c.bg}};font-family:Roboto,system-ui,sans-serif;color:{{c.ink}};overflow:hidden">
+
+<div style="background:{{c.brandDark}};color:#fff;font-size:13px;text-align:center;padding:9px 16px">{{t.topbar}}</div>
+
+<header style="background:{{c.bg}};border-bottom:1px solid {{c.line}}">
+<div style="max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:42px;height:42px;border-radius:14px;background:{{c.brand}};display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="{{c.action}}" stroke-width="3.4" stroke-linecap="round"></path></svg></div>
+<div style="font-family:Poppins,sans-serif;font-weight:800;font-size:21px;letter-spacing:-.5px">Cotton <span style="color:{{c.brand}}">and</span> Plus</div>
+</div>
+<nav style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><a href="#" style="padding:10px 14px;border-radius:999px;font-weight:500;font-size:14px">{{n}}</a></sc-for>
+</nav>
+<div style="flex:1;min-width:200px;display:flex;align-items:center;gap:10px;background:{{c.container}};border-radius:999px;padding:11px 18px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><label for="tq" style="position:absolute;left:-9999px">{{t.search}}</label><input id="tq" placeholder="{{t.search}}" style="border:0;background:transparent;font:inherit;font-size:14px;outline:none;width:100%;color:{{c.ink}}"></div>
+<div style="display:flex;gap:8px;align-items:center">
+<div role="group" aria-label="Idioma / Language" style="display:flex;border:1px solid {{c.line}};border-radius:999px;overflow:hidden">
+<button onClick="{{setEs}}" style="height:40px;padding:0 14px;border:0;font:inherit;font-weight:700;font-size:13px;background:{{esBg}};color:{{esFg}}">ES</button>
+<button onClick="{{setEn}}" style="height:40px;padding:0 14px;border:0;font:inherit;font-weight:700;font-size:13px;background:{{enBg}};color:{{enFg}}">EN</button>
+</div>
+<button onClick="{{toggleTheme}}" aria-label="{{t.customize}}" style="width:44px;height:44px;border-radius:50%;border:1px solid {{c.line}};background:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.brand}}" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.2-4-7.6-9-7.6z"></path><circle cx="7.5" cy="11" r="1.2"></circle><circle cx="10.5" cy="7.5" r="1.2"></circle><circle cx="15" cy="7.5" r="1.2"></circle></svg></button>
+<a href="Plataforma-Cuenta.dc.html" aria-label="{{t.account}}" style="width:44px;height:44px;border-radius:50%;border:1px solid {{c.line}};background:#fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.ink}}" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<button onClick="{{openCart}}" aria-label="{{t.cart}}" style="position:relative;width:44px;height:44px;border-radius:50%;border:0;background:{{c.action}};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.onAction}}" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg><sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:-4px;right:-4px;background:{{c.brandDark}};color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px">{{count}}</span></sc-if></button>
+</div>
+</div>
+</header>
+
+<section style="max-width:1280px;margin:0 auto;padding:48px 32px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:48px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:22px">
+<span style="align-self:flex-start;background:{{c.container}};color:{{c.brand}};font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px">{{t.heroTag}}</span>
+<h1 style="margin:0;font-family:Poppins,sans-serif;font-weight:800;font-size:64px;line-height:1.03;letter-spacing:-2px">{{t.h1a}} <span style="color:{{c.brand}}">{{t.h1b}}</span></h1>
+<p style="margin:0;font-size:18px;line-height:1.6;color:{{c.muted}};max-width:520px">{{t.heroP}}</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#productos" style="background:{{c.action}};color:{{c.onAction}};font-weight:700;padding:16px 28px;border-radius:999px;font-size:16px">{{t.shop}}</a>
+<button onClick="{{toggleTheme}}" style="background:{{c.container}};color:{{c.brand}};border:0;font:inherit;font-weight:700;padding:16px 26px;border-radius:999px;font-size:16px">{{t.customize}}</button>
+</div>
+</div>
+<div style="position:relative;height:440px">
+<div style="position:absolute;inset:16px 10px 0 40px;background:{{c.container}};border-radius:48% 52% 46% 54%/55% 48% 52% 45%"></div>
+<div data-picture-slot style="position:absolute;left:90px;right:60px;top:40px;bottom:30px;border-radius:28px;background:{{c.container2}};color:{{c.muted}};font-size:14px;display:flex;align-items:center;justify-content:center">Foto de campaña</div>
+<svg class="cp-plus" aria-hidden="true" style="position:absolute;left:8px;top:30px" width="86" height="86" viewBox="0 0 100 100"><path d="M50 14v72M14 50h72" stroke="{{c.action}}" stroke-width="20" stroke-linecap="round"></path></svg>
+<svg class="cp-plus" aria-hidden="true" style="position:absolute;right:4px;bottom:24px;animation-delay:-3s" width="48" height="48" viewBox="0 0 100 100"><path d="M50 14v72M14 50h72" stroke="{{c.brand}}" stroke-width="20" stroke-linecap="round"></path></svg>
+</div>
+</section>
+
+<section id="productos" style="max-width:1280px;margin:0 auto;padding:0 32px 64px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:Poppins,sans-serif;font-weight:800;font-size:38px;letter-spacing:-1px">{{t.favs}}</h2>
+<span style="font-size:13px;color:{{c.muted}}">{{t.sample}}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<article class="cp-card" style="background:#fff;border:1px solid {{c.line}};border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="width:100%;aspect-ratio:4/5;background:{{c.container}};border-radius:18px;font-size:12px;color:{{c.muted}};display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box">{{p.name}}</div>
+<span style="font-size:12px;font-weight:700;color:{{c.brand}};letter-spacing:1px">{{p.tag}}</span>
+<h3 style="margin:0;font-size:16px;font-weight:500;line-height:1.3">{{p.name}}</h3>
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">{{p.price}}</b><button onClick="{{p.add}}" aria-label="{{t.add}}" style="height:44px;padding:0 16px;border-radius:999px;border:0;background:{{c.action}};color:{{c.onAction}};font:inherit;font-weight:700;font-size:14px">+ {{t.add}}</button></div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="background:{{c.brandDark}};color:#fff">
+<div style="max-width:1280px;margin:0 auto;padding:56px 32px;display:flex;flex-direction:column;gap:16px">
+<span style="align-self:flex-start;background:{{c.action}};color:{{c.onAction}};font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px">{{t.soon}}</span>
+<h2 style="margin:0;font-family:Poppins,sans-serif;font-weight:800;font-size:40px;letter-spacing:-1px">{{t.plusTitle}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;opacity:.85;max-width:640px">{{t.plusText}}</p>
+</div>
+</section>
+<footer style="max-width:1280px;margin:0 auto;padding:28px 32px;font-size:13px;color:{{c.muted}};display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© 2026 Cotton and Plus</span><span>{{t.footer}}</span></footer>
+
+<button onClick="{{toggleChat}}" aria-label="{{t.chatTitle}}" style="position:fixed;right:28px;bottom:28px;width:64px;height:64px;border-radius:20px;border:0;background:{{c.brand}};box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:5"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h8M8 13h5"></path></svg></button>
+
+<sc-if value="{{chatOpen}}" hint-placeholder-val="{{ false }}">
+<div class="cp-in" style="position:fixed;right:28px;bottom:108px;width:360px;max-width:calc(100% - 56px);background:#fff;border-radius:28px;box-shadow:0 18px 48px rgba(0,0,0,.25);overflow:hidden;z-index:6;display:flex;flex-direction:column">
+<div style="background:{{c.brand}};color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px"><div style="width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-weight:800">+</div><div style="display:flex;flex-direction:column"><b style="font-size:15px">{{t.chatTitle}}</b><span style="font-size:12px;opacity:.85">{{t.chatSub}}</span></div><button onClick="{{toggleChat}}" aria-label="{{t.close}}" style="margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#fff;font-size:20px">✕</button></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px;max-height:300px;overflow:auto;background:{{c.bg}}">
+<sc-for list="{{messages}}" as="m" hint-placeholder-count="2"><div style="align-self:{{m.align}};max-width:82%;background:{{m.bg}};color:{{m.fg}};padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.45">{{m.text}}</div></sc-for>
+</div>
+<div style="padding:12px 16px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid {{c.line}}">
+<sc-for list="{{chips}}" as="q" hint-placeholder-count="4"><button onClick="{{q.ask}}" style="border:1px solid {{c.line}};background:#fff;color:{{c.brand}};font:inherit;font-size:13px;font-weight:500;padding:9px 12px;border-radius:12px">{{q.label}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:7"></div>
+<aside class="cp-in" aria-label="{{t.cart}}" style="position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100%;background:#fff;z-index:8;display:flex;flex-direction:column;border-radius:28px 0 0 28px">
+<div style="padding:22px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid {{c.line}}"><b style="font-family:Poppins,sans-serif;font-size:22px">{{t.cart}} ({{count}})</b><button onClick="{{closeCart}}" aria-label="{{t.close}}" style="width:44px;height:44px;border-radius:50%;border:0;background:{{c.container}};color:{{c.brand}};font-size:18px">✕</button></div>
+<div style="flex:1;overflow:auto;padding:16px 24px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2"><div style="display:flex;gap:12px;align-items:center;background:{{c.bg}};border-radius:18px;padding:10px"><div style="width:64px;height:76px;border-radius:12px;background:{{c.container}};flex:none"></div><div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0"><b style="font-size:14px;font-weight:500">{{l.name}}</b><span style="font-size:13px;color:{{c.muted}}">{{t.qty}}: {{l.qty}}</span><b style="font-size:15px">{{l.total}}</b></div><button onClick="{{l.remove}}" aria-label="{{t.remove}}" style="width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:{{c.muted}};font-size:18px">−</button></div></sc-for>
+</sc-if>
+<sc-if value="{{noItems}}" hint-placeholder-val="{{ false }}"><p style="margin:24px 0;text-align:center;color:{{c.muted}}">{{t.empty}}</p></sc-if>
+</div>
+<div style="padding:20px 24px;border-top:1px solid {{c.line}};display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;font-size:16px"><span>{{t.subtotal}}</span><b>{{subtotal}}</b></div>
+<span style="font-size:13px;color:{{c.muted}}">{{t.shipNote}}</span>
+<button style="height:54px;border-radius:999px;border:0;background:{{c.action}};color:{{c.onAction}};font:inherit;font-weight:700;font-size:16px">{{t.checkout}}</button>
+</div>
+</aside>
+</sc-if>
+
+<sc-if value="{{themeOpen}}" hint-placeholder-val="{{ false }}">
+<aside class="cp-in" aria-label="{{t.customize}}" style="position:fixed;top:90px;right:24px;width:340px;background:#fff;border-radius:28px;box-shadow:0 18px 48px rgba(0,0,0,.25);z-index:9;padding:22px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:Poppins,sans-serif;font-size:20px">{{t.customize}}</b><button onClick="{{toggleTheme}}" aria-label="{{t.close}}" style="width:40px;height:40px;border-radius:50%;border:0;background:{{c.container}};color:{{c.brand}}">✕</button></div>
+<span style="font-size:13px;color:{{c.muted}};line-height:1.5">{{t.themeHelp}}</span>
+<div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:14px">{{t.presets}}</b>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{presets}}" as="ps" hint-placeholder-count="4"><button onClick="{{ps.pick}}" style="display:flex;align-items:center;gap:8px;border:2px solid {{ps.ring}};background:#fff;border-radius:14px;padding:8px 10px;font:inherit;font-size:13px;font-weight:500;color:{{c.ink}}"><span style="width:18px;height:18px;border-radius:50%;background:{{ps.brand}}"></span><span style="width:18px;height:18px;border-radius:50%;background:{{ps.action}};margin-left:-12px;border:2px solid #fff"></span>{{ps.name}}</button></sc-for>
+</div></div>
+<label style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500">{{t.brandColor}} <input type="color" value="{{c.brand}}" onChange="{{setBrand}}" style="width:52px;height:36px;border:0;background:transparent"></label>
+<label style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500">{{t.actionColor}} <input type="color" value="{{c.action}}" onChange="{{setAction}}" style="width:52px;height:36px;border:0;background:transparent"></label>
+<button onClick="{{reset}}" style="height:44px;border-radius:999px;border:1.5px solid {{c.brand}};background:#fff;color:{{c.brand}};font:inherit;font-weight:700">{{t.reset}}</button>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { lang:'es', brand:'#6B2FA0', action:'#F26B1D', cart:{}, cartOpen:false, chatOpen:false, themeOpen:false, msgs:[{from:'bot',key:'hello'}] }; }
+  renderVals() {
+    const s = this.state, es = s.lang === 'es';
+    const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    const toHex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+    const mix = (a, b, t) => { const x = hex(a), y = hex(b); return toHex(x.map((v, i) => v + (y[i] - v) * t)); };
+    const lum = h => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+    const c = { brand: s.brand, action: s.action, brandDark: mix(s.brand, '#000000', .3), container: mix(s.brand, '#ffffff', .9), container2: mix(s.brand, '#ffffff', .8), bg: mix(s.action, '#ffffff', .96), line: mix(s.brand, '#ffffff', .82), ink: mix(s.brand, '#141018', .85), muted: mix(s.brand, '#55505c', .8), onAction: lum(s.action) > .18 ? '#1d1626' : '#ffffff' };
+    const T = es ? {
+      topbar:'Envíos a toda Colombia · Pago seguro · Asesoría de tallas por WhatsApp', search:'Busca leggings, camisetas, shorts…', account:'Mi cuenta', cart:'Carrito', customize:'Personalizar colores',
+      heroTag:'Ropa deportiva unisex · Gym · Running', h1a:'Algodón que respira,', h1b:'precio que alcanza.', heroP:'Prendas cómodas para entrenar, hechas y elegidas por un taller familiar. Elige tu talla, paga seguro y recibe en casa.', shop:'Comprar ahora', favs:'Favoritos de la comunidad', sample:'Precios de ejemplo', add:'Agregar',
+      soon:'Próximamente · Plus+', plusTitle:'Suplementos, accesorios y hecho a mano', plusText:'Bolsos tejidos, bisutería y ropa interior del taller familiar, además de suplementos y accesorios para entrenar.', footer:'Términos · Privacidad · Tratamiento de datos',
+      chatTitle:'Asistente Cotton and Plus', chatSub:'Responde al instante', close:'Cerrar', qty:'Cantidad', remove:'Quitar uno', empty:'Tu carrito está vacío. ¡Agrega tu primera prenda!', subtotal:'Subtotal', shipNote:'El envío se calcula en el pago según tu ciudad.', checkout:'Pagar con Wompi',
+      themeHelp:'Elige un color de marca y uno de acción: la tienda genera el resto de la paleta, como en Material Design 3.', presets:'Paletas', brandColor:'Color de marca', actionColor:'Color de acción (botones)', reset:'Volver a Taller',
+      nav:['Hombre','Mujer','Gym','Running','Accesorios'],
+      chips:{size:'¿Qué talla soy?', order:'¿Dónde está mi pedido?', ship:'Envíos', human:'Hablar con una persona'},
+      ans:{hello:'¡Hola! Soy el asistente de Cotton and Plus. ¿En qué te ayudo?', size:'Dime tu estatura y peso aproximado y te recomiendo talla. Manejamos de S a XXL en corte unisex.', order:'Entra a Mi cuenta › Mis pedidos para ver el estado. Si me das tu número de pedido, te digo en qué va el envío.', ship:'Enviamos a toda Colombia con seguimiento en línea. El costo se calcula en el pago según tu ciudad.', human:'Te paso con una persona del equipo por WhatsApp.'},
+      names:['Camiseta Oversize Dry','Legging Compresión Pro','Short 2 en 1 Running','Top Deportivo Soporte Medio'], tags:['GYM · UNISEX','GYM · RUNNING','RUNNING','GYM']
+    } : {
+      topbar:'Shipping across Colombia · Secure checkout · Size help on WhatsApp', search:'Search leggings, tees, shorts…', account:'My account', cart:'Cart', customize:'Customize colors',
+      heroTag:'Unisex activewear · Gym · Running', h1a:'Breathable cotton,', h1b:'prices that fit.', heroP:'Comfortable training clothes, made and picked by a family workshop. Choose your size, pay securely and get it at home.', shop:'Shop now', favs:'Community favorites', sample:'Sample prices', add:'Add',
+      soon:'Coming soon · Plus+', plusTitle:'Supplements, accessories and handmade', plusText:'Knitted bags, jewelry and underwear from our family workshop, plus supplements and training accessories.', footer:'Terms · Privacy · Data policy',
+      chatTitle:'Cotton and Plus assistant', chatSub:'Replies instantly', close:'Close', qty:'Qty', remove:'Remove one', empty:'Your cart is empty. Add your first piece!', subtotal:'Subtotal', shipNote:'Shipping is calculated at checkout based on your city.', checkout:'Pay with Wompi',
+      themeHelp:'Pick a brand color and an action color: the store builds the rest of the palette, like Material Design 3.', presets:'Palettes', brandColor:'Brand color', actionColor:'Action color (buttons)', reset:'Back to Taller',
+      nav:['Men','Women','Gym','Running','Accessories'],
+      chips:{size:'What size am I?', order:'Where is my order?', ship:'Shipping', human:'Talk to a person'},
+      ans:{hello:'Hi! I am the Cotton and Plus assistant. How can I help?', size:'Tell me your approximate height and weight and I will suggest a size. We carry S to XXL in a unisex fit.', order:'Go to My account › My orders to see the status. Give me your order number and I will tell you where your package is.', ship:'We ship across Colombia with online tracking. Shipping is calculated at checkout based on your city.', human:'Connecting you with a team member on WhatsApp.'},
+      names:['Dry Oversize Tee','Pro Compression Leggings','2-in-1 Running Shorts','Medium Support Sports Bra'], tags:['GYM · UNISEX','GYM · RUNNING','RUNNING','GYM']
+    };
+    const fmt = n => '$' + n.toLocaleString('es-CO');
+    const prices = [59900, 89900, 74900, 64900];
+    const products = prices.map((pr, i) => ({ name: T.names[i], tag: T.tags[i], price: fmt(pr), add: () => this.setState({ cart: { ...this.state.cart, [i]: (this.state.cart[i] || 0) + 1 } }) }));
+    const ids = Object.keys(s.cart).filter(k => s.cart[k] > 0);
+    const lines = ids.map(k => ({ name: T.names[k], qty: s.cart[k], total: fmt(prices[k] * s.cart[k]), remove: () => this.setState({ cart: { ...this.state.cart, [k]: this.state.cart[k] - 1 } }) }));
+    const count = ids.reduce((a, k) => a + s.cart[k], 0);
+    const subtotal = fmt(ids.reduce((a, k) => a + prices[k] * s.cart[k], 0));
+    const messages = s.msgs.map(m => m.from === 'bot' ? { text: T.ans[m.key], align: 'flex-start', bg: c.container, fg: c.ink } : { text: T.chips[m.key], align: 'flex-end', bg: c.brand, fg: '#ffffff' });
+    const chips = ['size', 'order', 'ship', 'human'].map(k => ({ label: T.chips[k], ask: () => this.setState({ msgs: [...this.state.msgs, { from: 'me', key: k }, { from: 'bot', key: k }] }) }));
+    const P = [['Taller', '#6B2FA0', '#F26B1D'], ['Brasa', '#1D1A2E', '#F26B1D'], ['Pacífico', '#0E2440', '#D63C22'], ['Fucsia', '#2A1530', '#D61F6B']];
+    const presets = P.map(([name, b, a]) => ({ name, brand: b, action: a, ring: (s.brand === b && s.action === a) ? c.brand : c.line, pick: () => this.setState({ brand: b, action: a }) }));
+    return {
+      c, t: T, nav: T.nav, products, lines, count, subtotal, messages, chips, presets,
+      hasItems: count > 0, noItems: count === 0, cartOpen: s.cartOpen, chatOpen: s.chatOpen, themeOpen: s.themeOpen,
+      esBg: es ? c.brand : '#ffffff', esFg: es ? '#ffffff' : c.ink, enBg: es ? '#ffffff' : c.brand, enFg: es ? c.ink : '#ffffff',
+      setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }),
+      openCart: () => this.setState({ cartOpen: true, themeOpen: false }), closeCart: () => this.setState({ cartOpen: false }),
+      toggleChat: () => this.setState({ chatOpen: !this.state.chatOpen }), toggleTheme: () => this.setState({ themeOpen: !this.state.themeOpen, cartOpen: false }),
+      setBrand: e => this.setState({ brand: e.target.value }), setAction: e => this.setState({ action: e.target.value }),
+      reset: () => this.setState({ brand: '#6B2FA0', action: '#F26B1D' })
+    };
+  }
+}
+</script>
+</body>
+</html>
